@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sierra &amp; Pacific Railways — Terminal de Reservas v2.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --win-gray: #c0c0c0;
+    --win-gray-dark: #808080;
+    --win-gray-darker: #404040;
+    --win-blue: #000080;
+    --win-blue-light: #1084d0;
+    --paper: #d8cdae;
+    --paper-line: #a99c78;
+    --ink: #2b2410;
+    --ticket-red: #7a1f1f;
+    --ticket-red-dark: #4a1010;
+    --ghost-cyan: #39ffce;
+    --ghost-cyan-dim: #0e6b56;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: var(--win-gray);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* ============ FASE 1 : FACHADA ANOS 90 ============ */
+
+  #site{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 24px 12px 60px;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0 2px, transparent 2px 4px),
+      var(--win-gray);
+    transition: opacity 0.4s ease;
+  }
+
+  .titlebar{
+    width:100%;
+    max-width:760px;
+    background: linear-gradient(90deg, var(--win-blue), var(--win-blue-light));
+    color:#fff;
+    font-family:'VT323', monospace;
+    font-size:22px;
+    letter-spacing:1px;
+    padding:5px 10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border: 2px solid #000;
+    border-bottom:none;
+  }
+  .titlebar .win-controls span{
+    display:inline-block;
+    width:20px;height:18px;
+    background:var(--win-gray);
+    border:2px solid #fff;
+    border-right-color:#000; border-bottom-color:#000;
+    color:#000;
+    text-align:center;
+    line-height:14px;
+    font-family:monospace;
+    font-size:13px;
+    margin-left:4px;
+  }
+
+  .window{
+    width:100%;
+    max-width:760px;
+    background: var(--win-gray);
+    border: 2px solid #fff;
+    border-right-color:#000; border-bottom-color:#000;
+    padding: 3px;
+  }
+  .window-inner{
+    border: 1px solid var(--win-gray-dark);
+    padding: 18px 22px 26px;
+    background: var(--win-gray);
+  }
+
+  .marquee-bar{
+    background:#000;
+    color: #ffcf3f;
+    font-family:'VT323', monospace;
+    font-size: 20px;
+    padding: 4px 8px;
+    margin-bottom: 16px;
+    border: 2px inset #666;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee-bar span{
+    display:inline-block;
+    padding-left: 100%;
+    animation: marquee 14s linear infinite;
+  }
+  @keyframes marquee{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-100%); }
+  }
+
+  h1.logo{
+    font-family:'VT323', monospace;
+    font-size: 44px;
+    text-align:center;
+    letter-spacing:2px;
+    margin: 6px 0 0;
+    color: var(--win-blue);
+    text-shadow: 2px 2px 0 #fff;
+  }
+  .tagline{
+    text-align:center;
+    font-size:13px;
+    color: var(--win-gray-darker);
+    margin: 2px 0 18px;
+    letter-spacing: 1px;
+  }
+  .hit-counter{
+    text-align:center;
+    font-family:'VT323', monospace;
+    font-size:16px;
+    color:#333;
+    margin-bottom: 18px;
+  }
+  .hit-counter .digits{
+    background:#000; color:#0f0;
+    padding: 1px 6px;
+    letter-spacing: 2px;
+    border: 1px solid #444;
+  }
+
+  .form-panel{
+    background: var(--paper);
+    border: 2px solid var(--win-gray-dark);
+    box-shadow: inset 0 0 0 2px #fff, 2px 2px 0 rgba(0,0,0,0.35);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .form-panel legend{
+    font-family:'VT323', monospace;
+    font-size:20px;
+    background:var(--win-blue);
+    color:#fff;
+    padding: 1px 10px;
+  }
+  .field-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .field{
+    flex:1 1 220px;
+    display:flex;
+    flex-direction:column;
+  }
+  .field label{
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:4px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .field input, .field select{
+    font-family:'Courier Prime', monospace;
+    font-size:14px;
+    padding:6px 8px;
+    border: 2px solid var(--win-gray-dark);
+    border-top-color:#555; border-left-color:#555;
+    background:#fffef0;
+    color:#222;
+  }
+  .field input:disabled{
+    background: #e7e0c9;
+    color:#555;
+    cursor:not-allowed;
+  }
+  .locked-tag{
+    font-size:10px;
+    color: var(--ticket-red);
+    margin-top:3px;
+    font-weight:700;
+  }
+
+  /* ============ O BILHETE ============ */
+
+  .ticket-stage{
+    display:flex;
+    justify-content:center;
+    margin: 6px 0 20px;
+  }
+
+  .ticket{
+    position:relative;
+    width: 100%;
+    max-width: 480px;
+    background: repeating-linear-gradient(
+      135deg, #efe6c8 0 6px, #e9deb9 6px 12px
+    );
+    border: 3px solid var(--ticket-red-dark);
+    padding: 18px 20px 20px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    transition: transform 0.15s ease;
+    image-rendering: pixelated;
+  }
+  .ticket:hover{ transform: translateY(-2px); }
+  .ticket:active{ transform: translateY(1px); }
+
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:22px;
+    background-image: radial-gradient(circle, var(--win-gray) 45%, transparent 46%);
+    background-size: 18px 18px;
+    background-repeat: repeat-y;
+    background-position: center;
+  }
+  .ticket::before{ left:-11px; }
+  .ticket::after{ right:-11px; }
+
+  .ticket-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    border-bottom: 2px dashed var(--ticket-red-dark);
+    padding-bottom:10px;
+    margin-bottom:12px;
+  }
+  .ticket-co{
+    font-family:'VT323', monospace;
+    font-size: 22px;
+    color: var(--ticket-red-dark);
+    line-height:1;
+  }
+  .ticket-co small{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:9px;
+    letter-spacing:1px;
+    color:#5a4a2a;
+  }
+  .ticket-num{
+    font-family:'VT323', monospace;
+    font-size: 18px;
+    color: #5a4a2a;
+    text-align:right;
+  }
+
+  .ticket-route{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom: 12px;
+  }
+  .ticket-city{
+    font-family:'VT323', monospace;
+    font-size: 26px;
+    color:#241a05;
+  }
+  .ticket-city span{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:9px;
+    color:#6b5a35;
+    letter-spacing:1px;
+  }
+  .ticket-arrow{
+    font-size:20px;
+    color: var(--ticket-red-dark);
+  }
+
+  .ticket-meta{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#3a2f10;
+    margin-bottom:14px;
+  }
+  .ticket-meta div span{
+    display:block;
+    font-weight:700;
+    font-size:13px;
+  }
+
+  .issue-btn{
+    display:block;
+    width:100%;
+    font-family:'VT323', monospace;
+    font-size: 24px;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    background: var(--win-gray);
+    border: 3px solid #fff;
+    border-right-color:#000; border-bottom-color:#000;
+    color: var(--ticket-red-dark);
+    cursor:pointer;
+    text-align:center;
+  }
+  .issue-btn:active{
+    border-color:#000 #fff #fff #000;
+    transform: translateY(1px);
+  }
+
+  .ticket-perf{
+    margin-top: 10px;
+    text-align:center;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#7a6a44;
+  }
+
+  footer.retro-footer{
+    text-align:center;
+    font-size: 11px;
+    color: #555;
+    margin-top: 10px;
+    line-height:1.7;
+  }
+  footer.retro-footer .blink{
+    animation: blink 1s steps(1) infinite;
+    color: var(--ticket-red);
+    font-weight:700;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .badge-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin: 14px 0 6px;
+  }
+  .badge-row div{
+    width:88px; height:31px;
+    background: linear-gradient(180deg,#e8e8e8,#b8b8b8);
+    border:1px solid #666;
+    font-family:'VT323', monospace;
+    font-size:12px;
+    display:flex; align-items:center; justify-content:center;
+    color:#222;
+  }
+
+  /* ============ FASE 2 : GLITCH + REVELAÇÃO ============ */
+
+  #glitch-overlay{
+    position:fixed;
+    inset:0;
+    z-index: 9999;
+    pointer-events:none;
+    opacity:0;
+    background: #000;
+  }
+
+  #glitch-overlay.active{
+    pointer-events:all;
+  }
+
+  #glitch-overlay canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+
+  .glitch-slice{
+    position:fixed;
+    left:0; right:0;
+    background: var(--win-gray);
+    z-index: 10000;
+    opacity:0;
+    overflow:hidden;
+  }
+
+  body.glitching #site{
+    animation: siteShake 0.4s steps(2) infinite;
+    filter: contrast(1.4) saturate(0.4);
+  }
+  @keyframes siteShake{
+    0%{ transform: translate(0,0); }
+    25%{ transform: translate(-6px, 2px) skewX(1deg); }
+    50%{ transform: translate(5px,-3px) skewX(-1.5deg); }
+    75%{ transform: translate(-3px, 3px); }
+    100%{ transform: translate(0,0); }
+  }
+
+  body.glitching #site::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background: repeating-linear-gradient(
+      0deg, rgba(0,0,0,0.15) 0px, transparent 1px, transparent 3px
+    );
+    animation: scan 0.15s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes scan{
+    0%{ background-position-y: 0; }
+    100%{ background-position-y: 8px; }
+  }
+
+  #reveal{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index: 10001;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 1.4s ease;
+  }
+  #reveal.visible{
+    opacity:1;
+    pointer-events:all;
+  }
+
+  #reveal::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: repeating-linear-gradient(
+      0deg, rgba(57,255,206,0.03) 0px, transparent 1px, transparent 2px
+    );
+    animation: scan 0.2s linear infinite;
+  }
+
+  .invite-text{
+    position:relative;
+    font-family:'VT323', monospace;
+    font-size: clamp(38px, 8vw, 90px);
+    color: var(--ghost-cyan);
+    letter-spacing: 3px;
+    text-shadow:
+      0 0 6px var(--ghost-cyan),
+      0 0 18px var(--ghost-cyan-dim),
+      0 0 40px var(--ghost-cyan-dim);
+    animation: pulseGlow 2.6s ease-in-out infinite;
+    opacity:0;
+  }
+  #reveal.visible .invite-text{
+    animation: pulseGlow 2.6s ease-in-out infinite, textIn 1.8s ease forwards;
+  }
+
+  @keyframes textIn{
+    0%{ opacity:0; letter-spacing: 14px; filter: blur(6px); }
+    60%{ opacity:1; }
+    100%{ opacity:1; letter-spacing: 3px; filter: blur(0); }
+  }
+
+  @keyframes pulseGlow{
+    0%, 100%{
+      text-shadow:
+        0 0 6px var(--ghost-cyan),
+        0 0 18px var(--ghost-cyan-dim),
+        0 0 40px var(--ghost-cyan-dim);
+      opacity: 0.85;
+    }
+    50%{
+      text-shadow:
+        0 0 12px var(--ghost-cyan),
+        0 0 34px var(--ghost-cyan),
+        0 0 70px var(--ghost-cyan-dim);
+      opacity: 1;
+    }
+  }
+
+  .invite-text.glitch-text::before,
+  .invite-text.glitch-text::after{
+    content: attr(data-text);
+    position:absolute;
+    left:0; top:0;
+    width:100%;
+    overflow:hidden;
+  }
+  .invite-text.glitch-text::before{
+    color:#ff2b6b;
+    animation: glitchTop 2.4s infinite linear;
+    clip-path: inset(0 0 60% 0);
+  }
+  .invite-text.glitch-text::after{
+    color:#2bffe0;
+    animation: glitchBottom 2.4s infinite linear;
+    clip-path: inset(60% 0 0 0);
+  }
+  @keyframes glitchTop{
+    0%,89%,100%{ transform: translate(0,0); opacity:0; }
+    90%{ transform: translate(-3px,-1px); opacity:0.8; }
+    92%{ transform: translate(3px,1px); opacity:0.6; }
+    94%{ transform: translate(-2px,0); opacity:0; }
+  }
+  @keyframes glitchBottom{
+    0%,88%,100%{ transform: translate(0,0); opacity:0; }
+    89%{ transform: translate(3px,1px); opacity:0.7; }
+    91%{ transform: translate(-4px,-1px); opacity:0.5; }
+    93%{ transform: translate(2px,0); opacity:0; }
+  }
+
+  .invite-sub{
+    position:absolute;
+    bottom: 15%;
+    left:0; right:0;
+    text-align:center;
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    color: var(--ghost-cyan-dim);
+    letter-spacing: 4px;
+    opacity:0;
+    transition: opacity 2s ease 1.6s;
+  }
+  #reveal.visible .invite-sub{ opacity: 0.7; }
+
+  .invite-link-wrap{
+    position:absolute;
+    bottom: 8%;
+    left:0; right:0;
+    text-align:center;
+    opacity:0;
+    transform: translateY(6px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .invite-link-wrap.show{
+    opacity:1;
+    transform: translateY(0);
+  }
+  .invite-link{
+    font-family:'Courier Prime', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ghost-cyan);
+    text-decoration:none;
+    border: 1px solid var(--ghost-cyan-dim);
+    padding: 8px 16px;
+    display:inline-block;
+    text-shadow: 0 0 6px var(--ghost-cyan);
+    box-shadow: 0 0 12px rgba(57,255,206,0.25);
+    animation: linkPulse 2.4s ease-in-out infinite;
+  }
+  .invite-link:hover{
+    background: rgba(57,255,206,0.08);
+  }
+  @keyframes linkPulse{
+    0%, 100%{ box-shadow: 0 0 8px rgba(57,255,206,0.2); }
+    50%{ box-shadow: 0 0 20px rgba(57,255,206,0.5); }
+  }
+
+  @media (max-width: 600px){
+    h1.logo{ font-size:34px; }
+    .field-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div id="site">
+
+  <div class="titlebar">
+    <span>sierra_pacific_reservas.exe</span>
+    <div class="win-controls">
+      <span>_</span><span>&#9633;</span><span>X</span>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="window-inner">
+
+      <div class="marquee-bar">
+        <span>*** BEM-VINDO AO SISTEMA DE RESERVAS SIERRA &amp; PACIFIC RAILWAYS *** MELHOR VISUALIZADO EM 800x600 *** RESERVE JÁ SEU LUGAR NO TREM NOTURNO *** </span>
+      </div>
+
+      <h1 class="logo">SIERRA &amp; PACIFIC RAILWAYS</h1>
+      <p class="tagline">— Terminal Oficial de Emissão de Bilhetes — Divisão Ocidental —</p>
+
+      <p class="hit-counter">Visitantes desde 1996: <span class="digits">004112</span></p>
+
+      <fieldset class="form-panel" style="border:none; margin:0;">
+        <legend>DADOS DA VIAGEM</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="origem">Origem</label>
+            <input id="origem" type="text" value="CALIFÓRNIA" disabled>
+          </div>
+          <div class="field">
+            <label for="destino">Destino</label>
+            <input id="destino" type="text" value="BLACKWOOD CREEK" disabled>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="data">Data de Partida</label>
+            <input id="data" type="text" value="12 / NOVEMBRO / 1998" disabled>
+            <span class="locked-tag">** DATA FIXA — SEM ALTERAÇÃO DISPONÍVEL **</span>
+          </div>
+          <div class="field">
+            <label for="classe">Classe</label>
+            <select id="classe">
+              <option>Vagão Comum</option>
+              <option selected>Vagão Reservado</option>
+              <option>Cabine Privativa</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="ticket-stage">
+        <div class="ticket" id="ticket" title="Clique para emitir o bilhete">
+          <div class="ticket-top">
+            <div class="ticket-co">S&amp;P RAILWAYS
+              <small>PASSAGEM DE EMBARQUE — VÁLIDA UMA VIAGEM</small>
+            </div>
+            <div class="ticket-num">Nº 0731-B</div>
+          </div>
+
+          <div class="ticket-route">
+            <div class="ticket-city">CALIFÓRNIA<span>PLATAFORMA 3</span></div>
+            <div class="ticket-arrow">&#8594;</div>
+            <div class="ticket-city" style="text-align:right;">BLACKWOOD CREEK<span>CHEGADA ESTIMADA: ??:??</span></div>
+          </div>
+
+          <div class="ticket-meta">
+            <div>PARTIDA<span>12/11/1998</span></div>
+            <div>HORÁRIO<span>23:47</span></div>
+            <div>ASSENTO<span>13</span></div>
+          </div>
+
+          <button class="issue-btn" id="issueBtn">EMITIR BILHETE</button>
+
+          <div class="ticket-perf">✂ - - - - - - - - - - - - - - - - - - - - - - ✂</div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <div>Best View<br>800x600</div>
+        <div>Netscape<br>Ready</div>
+        <div>WebRing<br>#0447</div>
+      </div>
+
+      <footer class="retro-footer">
+        © 1996–1998 Sierra &amp; Pacific Railways Co. Todos os direitos reservados.<br>
+        Este site é otimizado para conexões discadas de 28.8k.<br>
+        <span class="blink">ATENÇÃO:</span> reservas para Blackwood Creek são limitadas e não reembolsáveis.
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<div id="glitch-overlay"><canvas id="noise-canvas"></canvas></div>
+
+<div id="reveal">
+  <div class="invite-text glitch-text" data-text="Você foi convidado.">Você foi convidado.</div>
+  <div class="invite-sub">BLACKWOOD CREEK · 12.11.1998 · 23:47</div>
+  <div class="invite-link-wrap" id="linkWrap">
+    <a class="invite-link" id="inviteLink" href="https://chat.whatsapp.com/HUpJraOzGGwGeL8lDfdBWG" target="_blank" rel="noopener">&gt; ACESSAR PASSAGEM &lt;</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ticket = document.getElementById('ticket');
+  const issueBtn = document.getElementById('issueBtn');
+  const site = document.getElementById('site');
+  const overlay = document.getElementById('glitch-overlay');
+  const canvas = document.getElementById('noise-canvas');
+  const reveal = document.getElementById('reveal');
+  const linkWrap = document.getElementById('linkWrap');
+  const ctx = canvas.getContext('2d');
+
+  let triggered = false;
+  let noiseInterval = null;
+  let audioCtx = null;
+
+  function playGlitchSound(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.5, now);
+      master.connect(audioCtx.destination);
+
+      // ruído branco cortado em rajadas (o "crackle" do glitch)
+      const bufferSize = audioCtx.sampleRate * 1.6;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for(let i = 0; i < bufferSize; i++){
+        data[i] = (Math.random() * 2 - 1);
+      }
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+
+      const noiseFilter = audioCtx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.setValueAtTime(1800, now);
+      noiseFilter.frequency.linearRampToValueAtTime(300, now + 1.4);
+      noiseFilter.Q.value = 0.7;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.0001, now);
+      // rajadas irregulares simulando falha de sinal
+      const bursts = [0, 0.08, 0.22, 0.3, 0.5, 0.62, 0.9, 1.05, 1.3];
+      bursts.forEach((t, idx) => {
+        const g = 0.35 + Math.random() * 0.3;
+        noiseGain.gain.setValueAtTime(0.02, now + t);
+        noiseGain.gain.linearRampToValueAtTime(g, now + t + 0.02);
+        noiseGain.gain.linearRampToValueAtTime(0.02, now + t + 0.06 + Math.random()*0.05);
+      });
+      noiseGain.gain.linearRampToValueAtTime(0.0001, now + 1.5);
+
+      noiseSource.connect(noiseFilter).connect(noiseGain).connect(master);
+
+      // tom grave descendente tipo "queda de sinal" de CRT desligando
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 1.3);
+
+      const oscGain = audioCtx.createGain();
+      oscGain.gain.setValueAtTime(0.25, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+
+      osc.connect(oscGain).connect(master);
+
+      // "bip" digital agudo cortando por cima
+      const blip = audioCtx.createOscillator();
+      blip.type = 'square';
+      blip.frequency.setValueAtTime(1400, now);
+      blip.frequency.setValueAtTime(2200, now + 0.1);
+      blip.frequency.setValueAtTime(900, now + 0.2);
+ 
